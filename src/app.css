@@ -1,0 +1,40 @@
+:root {
+  --bg-deep: #091b18;
+  --bg-mid: #102e33;
+  --surface: rgba(17, 37, 41, 0.9);
+  --surface-elevated: #153137;
+  --border-soft: rgba(240, 217, 152, 0.2);
+  --border-active: #f0cf79;
+  --text-main: #f9f6ef;
+  --text-muted: #b7ccd0;
+  --pradera-teal: #5b8d9b;
+  --xmas-red: #c0242e;
+  --gold: #ecc86c;
+  --gold-dark: #b98b27;
+  --whatsapp: #20b45a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at 20% 0%, #1a4751 0%, var(--bg-mid) 38%, var(--bg-deep) 100%);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font-family: inherit;
+}
