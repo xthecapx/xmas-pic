@@ -1,207 +1,160 @@
 <script>
-  import { getPhotoRect, renderFramedPhoto } from '../lib/frames.js';
+  import { ASPECT_RATIOS, getPhotoRect, renderFrame } from '../lib/frames.js';
+  import Icon from './Icon.svelte';
 
-  let { open = false, frameId = 'clasica', logoImage = null, caption = '', onCapture, onClose, onFallback } = $props();
+  let { frameId, logoImage, caption, aspectRatio, onCapture, onClose, onFallback } = $props();
 
+  let dialog;
   let videoEl = $state(null);
   let overlayEl = $state(null);
   let facingMode = $state('environment');
-  let stream = null;
-
-  function stopStream() {
-    if (stream) {
-      stream.getTracks().forEach((t) => t.stop());
-      stream = null;
-    }
-  }
-
-  function drawOverlay() {
-    if (!overlayEl) return;
-    const off = document.createElement('canvas');
-    renderFramedPhoto({
-      canvas: off,
-      frameId,
-      userImage: null,
-      logoImage,
-      transform: null,
-      caption,
-      aspectRatio: 'portrait',
-    });
-
-    overlayEl.width = off.width;
-    overlayEl.height = off.height;
-    const ctx = overlayEl.getContext('2d');
-    ctx.clearRect(0, 0, off.width, off.height);
-    ctx.drawImage(off, 0, 0);
-
-    ctx.globalCompositeOperation = 'destination-out';
-    const rect = getPhotoRect(frameId, off.width, off.height);
-    ctx.beginPath();
-    ctx.roundRect(rect.x, rect.y, rect.w, rect.h, rect.r);
-    ctx.fill();
-    ctx.globalCompositeOperation = 'source-over';
-  }
-
-  async function startCamera() {
-    stopStream();
-    if (!navigator.mediaDevices?.getUserMedia) {
-      onClose?.();
-      onFallback?.();
-      return;
-    }
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: { ideal: facingMode },
-          width: { ideal: 1280 },
-          height: { ideal: 1600 },
-        },
-        audio: false,
-      });
-      if (videoEl) {
-        videoEl.srcObject = stream;
-        await videoEl.play();
-      }
-      drawOverlay();
-    } catch {
-      stopStream();
-      onClose?.();
-      onFallback?.();
-    }
-  }
+  let status = $state('loading');
+  const dims = $derived(ASPECT_RATIOS[aspectRatio]);
+  const rect = $derived(getPhotoRect(frameId, dims.width, dims.height));
 
   $effect(() => {
-    if (open) {
-      startCamera();
-    } else {
-      stopStream();
-    }
-    return () => stopStream();
+    dialog.showModal();
+    return () => dialog?.close();
   });
 
-  function flipCamera() {
-    facingMode = facingMode === 'environment' ? 'user' : 'environment';
-    startCamera();
-  }
+  $effect(() => {
+    if (overlayEl) renderFrame({ canvas: overlayEl, frameId, logoImage, caption, aspectRatio });
+  });
+
+  $effect(() => {
+    const video = videoEl;
+    if (!video) return;
+    const facing = facingMode;
+    let cancelled = false;
+    let stream;
+
+    function stop() {
+      stream?.getTracks().forEach((track) => track.stop());
+      if (video.srcObject === stream) video.srcObject = null;
+    }
+
+    async function start() {
+      status = 'loading';
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1440 } },
+          audio: false,
+        });
+        if (cancelled) return stop();
+        video.srcObject = stream;
+        await video.play();
+        if (!cancelled) status = 'ready';
+      } catch {
+        stop();
+        if (!cancelled) status = 'error';
+      }
+    }
+
+    start();
+    return () => {
+      cancelled = true;
+      stop();
+    };
+  });
 
   function capture() {
-    if (!videoEl || !videoEl.videoWidth) return;
+    if (status !== 'ready' || !videoEl.videoWidth) return;
+    status = 'saving';
     const snap = document.createElement('canvas');
     snap.width = videoEl.videoWidth;
     snap.height = videoEl.videoHeight;
     snap.getContext('2d').drawImage(videoEl, 0, 0);
-    snap.toBlob(
-      (blob) => {
-        stopStream();
-        if (blob) onCapture?.(blob);
-      },
-      'image/jpeg',
-      0.95
-    );
+    snap.toBlob((blob) => {
+      if (!dialog?.open) return;
+      if (blob) onCapture(blob);
+      else status = 'error';
+    }, 'image/jpeg', 0.95);
   }
 </script>
 
-{#if open}
-  <div class="modal" role="dialog" aria-modal="true" aria-label="Cámara en vivo">
-    <div class="modal-box">
-      <div class="modal-head">
-        <span>Cámara con marco</span>
-        <button type="button" class="close-btn" aria-label="Cerrar cámara" onclick={() => onClose?.()}>✕</button>
-      </div>
+<dialog bind:this={dialog} aria-label="Cámara en vivo" oncancel={onClose}>
+  <header>
+    Cámara con marco
+    <button aria-label="Cerrar cámara" onclick={onClose}><Icon name="close" /></button>
+  </header>
 
-      <div class="viewport">
-        <video bind:this={videoEl} autoplay playsinline muted></video>
-        <canvas bind:this={overlayEl} class="overlay"></canvas>
-      </div>
-
-      <div class="controls">
-        <button type="button" class="chip" onclick={flipCamera}>⇄ Voltear</button>
-        <button type="button" class="shutter" aria-label="Tomar foto" onclick={capture}></button>
-        <button type="button" class="chip" onclick={() => onClose?.()}>Cancelar</button>
-      </div>
+  {#if status === 'error'}
+    <p role="alert">No se pudo usar la cámara en vivo. Revisa los permisos o usa la cámara del celular.</p>
+    <button class="fallback" onclick={onFallback}>Usar cámara del celular</button>
+  {:else}
+    <div class="viewport" style:aspect-ratio={dims.width / dims.height}>
+      <video bind:this={videoEl} autoplay playsinline muted
+        style:left={100 * rect.x / dims.width + '%'}
+        style:top={100 * rect.y / dims.height + '%'}
+        style:width={100 * rect.w / dims.width + '%'}
+        style:height={100 * rect.h / dims.height + '%'}></video>
+      <canvas bind:this={overlayEl}></canvas>
+      {#if status === 'loading'}<span role="status">Abriendo cámara…</span>{/if}
     </div>
-  </div>
-{/if}
+
+    <div class="controls">
+      <button aria-label="Cambiar cámara" disabled={status !== 'ready'}
+        onclick={() => (facingMode = facingMode === 'environment' ? 'user' : 'environment')}>
+        <Icon name="flip" size={24} />
+      </button>
+      <button class="shutter" aria-label="Tomar foto" disabled={status !== 'ready'} onclick={capture}></button>
+      <button onclick={onClose}>Cancelar</button>
+    </div>
+  {/if}
+</dialog>
 
 <style>
-  .modal {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(4, 12, 14, 0.94);
-    backdrop-filter: blur(8px);
-    display: grid;
-    place-items: center;
-    padding: 12px;
-  }
-
-  .modal-box {
-    width: 100%;
-    max-width: 420px;
-    background: #10272c;
+  dialog {
+    width: min(94vw, 460px, max(280px, calc((100dvh - 165px) * 0.8)));
+    max-height: calc(100dvh - 20px);
+    background: var(--surface);
+    color: var(--text-main);
     border: 1px solid var(--border-soft);
     border-radius: 20px;
-    padding: 12px;
+    padding: 8px 12px 16px;
   }
 
-  .modal-head {
+  dialog::backdrop { background: #03100ef0; }
+  header, .controls {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
-    font-size: 0.92rem;
     font-weight: 700;
-    color: #fff6dc;
   }
 
-  .close-btn {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
+  button {
+    display: grid;
+    place-items: center;
+    background: transparent;
     border: 0;
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    cursor: pointer;
+    color: inherit;
+    font-weight: 700;
   }
 
   .viewport {
     position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    border-radius: 14px;
-    overflow: hidden;
     background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
   }
 
-  video,
-  .overlay {
-    position: absolute;
-    inset: 0;
+  video, canvas { position: absolute; object-fit: cover; }
+  canvas { inset: 0; width: 100%; height: 100%; }
+  span { z-index: 1; }
+
+  .fallback {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .overlay {
-    pointer-events: none;
+    background: var(--gold);
+    color: #152d25;
+    border-radius: 12px;
   }
 
   .controls {
     margin-top: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .chip {
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-    padding: 8px 13px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
   }
 
   .shutter {
@@ -209,8 +162,21 @@
     height: 60px;
     border-radius: 50%;
     border: 4px solid #fff;
-    background: radial-gradient(circle, #f6dc8d 0%, #c0242e 100%);
-    cursor: pointer;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+    background: #fff;
+    box-shadow: inset 0 0 0 4px var(--surface);
+  }
+
+  @media (orientation: landscape) and (max-height: 520px) {
+    dialog:has(.viewport) {
+      width: min(94vw, 640px);
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 6px;
+      padding: 6px;
+    }
+
+    .viewport { grid-area: 1 / 1 / 3; height: calc(100dvh - 48px); justify-self: center; }
+    header { font-size: 0.87rem; }
+    .controls { margin: 0; grid-template-columns: 1fr; justify-items: center; }
   }
 </style>

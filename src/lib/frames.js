@@ -70,23 +70,6 @@ function drawFourPointStar(ctx, cx, cy, outerR, innerR, fillStyle) {
   ctx.restore();
 }
 
-function drawFivePointStar(ctx, cx, cy, outerR, innerR, fillStyle) {
-  ctx.save();
-  ctx.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const r = i % 2 === 0 ? outerR : innerR;
-    const angle = (i * Math.PI) / 5 - Math.PI / 2;
-    const x = cx + Math.cos(angle) * r;
-    const y = cy + Math.sin(angle) * r;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  ctx.fillStyle = fillStyle;
-  ctx.fill();
-  ctx.restore();
-}
-
 function drawSnowflake(ctx, cx, cy, radius, color, alpha = 0.85) {
   ctx.save();
   ctx.translate(cx, cy);
@@ -463,126 +446,30 @@ export function getPhotoRect(frameId, W, H) {
   };
 }
 
-/* -------------------------------------------------------------------------- */
-/* Escena festiva de demostración cuando aún no se carga foto                 */
-/* -------------------------------------------------------------------------- */
-
-function drawPlaceholderScene(ctx, rect) {
-  ctx.save();
-  const { x, y, w, h } = rect;
-  const bg = ctx.createLinearGradient(x, y, x, y + h);
-  bg.addColorStop(0, '#0D2230');
-  bg.addColorStop(0.55, '#193C47');
-  bg.addColorStop(1, '#122922');
-  ctx.fillStyle = bg;
-  ctx.fillRect(x, y, w, h);
-
-  // Luces bokeh cálidas
-  const bokehs = [
-    { rx: 0.18, ry: 0.22, r: 62, c: 'rgba(255, 214, 112, 0.16)' },
-    { rx: 0.82, ry: 0.18, r: 78, c: 'rgba(255, 224, 140, 0.14)' },
-    { rx: 0.74, ry: 0.42, r: 46, c: 'rgba(130, 200, 215, 0.15)' },
-    { rx: 0.25, ry: 0.52, r: 52, c: 'rgba(235, 95, 95, 0.12)' },
-    { rx: 0.52, ry: 0.28, r: 95, c: 'rgba(255, 232, 165, 0.11)' },
-    { rx: 0.14, ry: 0.78, r: 40, c: 'rgba(255, 218, 120, 0.14)' },
-    { rx: 0.88, ry: 0.72, r: 54, c: 'rgba(255, 218, 120, 0.13)' },
-  ];
-  bokehs.forEach((b) => {
-    const bx = x + w * b.rx;
-    const by = y + h * b.ry;
-    const g = ctx.createRadialGradient(bx, by, 2, bx, by, b.r);
-    g.addColorStop(0, b.c);
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.beginPath();
-    ctx.arc(bx, by, b.r, 0, Math.PI * 2);
-    ctx.fillStyle = g;
-    ctx.fill();
-  });
-
-  // Silueta sutil de árbol de Navidad iluminado
-  const cx = x + w * 0.5;
-  const treeBaseY = y + h * 0.76;
-  const treeTopY = y + h * 0.26;
-  const treeH = treeBaseY - treeTopY;
-
-  ctx.fillStyle = 'rgba(19, 68, 49, 0.75)';
-  const tiers = [
-    { top: 0, bot: 0.38, hw: 0.12 },
-    { top: 0.24, bot: 0.68, hw: 0.19 },
-    { top: 0.52, bot: 1.0, hw: 0.25 },
-  ];
-  tiers.forEach((t) => {
-    ctx.beginPath();
-    ctx.moveTo(cx, treeTopY + treeH * t.top);
-    ctx.lineTo(cx - w * t.hw, treeTopY + treeH * t.bot);
-    ctx.lineTo(cx + w * t.hw, treeTopY + treeH * t.bot);
-    ctx.closePath();
-    ctx.fill();
-  });
-
-  // Tronco
-  ctx.fillStyle = 'rgba(72, 46, 28, 0.85)';
-  ctx.fillRect(cx - w * 0.03, treeBaseY, w * 0.06, h * 0.06);
-
-  // Estrella en la punta
-  const starGlow = ctx.createRadialGradient(cx, treeTopY, 2, cx, treeTopY, 55);
-  starGlow.addColorStop(0, 'rgba(255, 240, 175, 0.95)');
-  starGlow.addColorStop(1, 'rgba(255, 210, 90, 0)');
-  ctx.fillStyle = starGlow;
-  ctx.beginPath();
-  ctx.arc(cx, treeTopY, 55, 0, Math.PI * 2);
-  ctx.fill();
-  drawFivePointStar(ctx, cx, treeTopY, 24, 10, '#FFE799');
-
-  // Lucecitas en el árbol
-  const treeLights = [
-    [0, 0.18], [-0.04, 0.28], [0.05, 0.31],
-    [-0.08, 0.44], [0.01, 0.48], [0.09, 0.5],
-    [-0.12, 0.64], [-0.02, 0.67], [0.08, 0.65], [0.14, 0.72],
-    [-0.16, 0.82], [-0.06, 0.86], [0.05, 0.84], [0.16, 0.88],
-  ];
-  treeLights.forEach(([dx, dy], idx) => {
-    const lx = cx + w * dx;
-    const ly = treeTopY + treeH * dy;
-    const g = ctx.createRadialGradient(lx, ly, 1, lx, ly, 18);
-    g.addColorStop(0, idx % 3 === 0 ? '#FFE694' : idx % 3 === 1 ? '#FF8F8F' : '#BCEEFF');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(lx, ly, 18, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
-  // Texto guía suave
-  ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(255, 250, 238, 0.92)';
-  ctx.font = `700 ${Math.round(w * 0.044)}px "Plus Jakarta Sans", system-ui, sans-serif`;
-  ctx.fillText('Tu mejor foto navideña irá aquí', cx, y + h * 0.89);
-
-  ctx.fillStyle = 'rgba(235, 224, 198, 0.78)';
-  ctx.font = `500 ${Math.round(w * 0.031)}px "Plus Jakarta Sans", system-ui, sans-serif`;
-  ctx.fillText('Toca "Tomar foto" o "Galería" para empezar', cx, y + h * 0.94);
-  ctx.restore();
+// Limitar el desplazamiento a la parte de la imagen que sobra en cada eje.
+export function fitPhoto(img, rect, transform = {}) {
+  const { rotation = 0, offsetX = 0, offsetY = 0 } = transform;
+  const zoom = Math.min(3, Math.max(1, transform.zoom ?? 1));
+  const swapped = rotation % 180 !== 0;
+  const width = swapped ? img.naturalHeight : img.naturalWidth;
+  const height = swapped ? img.naturalWidth : img.naturalHeight;
+  const scale = Math.max(rect.w / width, rect.h / height) * zoom;
+  const limit = (offset, extra) => Math.sign(offset) * Math.min(Math.abs(offset), Math.max(0, extra / 2));
+  return {
+    scale,
+    transform: {
+      zoom, rotation,
+      offsetX: limit(offsetX, width * scale - rect.w),
+      offsetY: limit(offsetY, height * scale - rect.h),
+    },
+  };
 }
 
-/* -------------------------------------------------------------------------- */
-/* Dibujo de la foto del usuario con paneo, zoom y rotación                   */
-/* -------------------------------------------------------------------------- */
-
 function drawUserImage(ctx, img, rect, transform) {
-  const { zoom = 1, offsetX = 0, offsetY = 0, rotation = 0 } = transform || {};
-  const rad = (rotation * Math.PI) / 180;
-  const swapped = Math.abs(rotation % 180) === 90;
-
-  const imgW = swapped ? img.naturalHeight : img.naturalWidth;
-  const imgH = swapped ? img.naturalWidth : img.naturalHeight;
-
-  // Escala base cover-fit para llenar la ventana sin bordes vacíos
-  const baseScale = Math.max(rect.w / imgW, rect.h / imgH);
-  const finalScale = baseScale * zoom;
-
-  const cx = rect.x + rect.w / 2 + offsetX;
-  const cy = rect.y + rect.h / 2 + offsetY;
+  const { scale, transform: fitted } = fitPhoto(img, rect, transform);
+  const cx = rect.x + rect.w / 2 + fitted.offsetX;
+  const cy = rect.y + rect.h / 2 + fitted.offsetY;
+  const rad = fitted.rotation * Math.PI / 180;
 
   ctx.save();
   ctx.fillStyle = '#0F1B21';
@@ -590,7 +477,7 @@ function drawUserImage(ctx, img, rect, transform) {
 
   ctx.translate(cx, cy);
   ctx.rotate(rad);
-  ctx.scale(finalScale, finalScale);
+  ctx.scale(scale, scale);
   ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
   ctx.restore();
 }
@@ -885,7 +772,7 @@ function drawPraderaOverlay(ctx, W, H, rect, logoImage, caption) {
   ctx.fillStyle = '#F9E5A5';
   ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
   ctx.shadowBlur = 10;
-  ctx.fillText('Navidad en la Pradera', textCenterX, textMidY - (trimmedCaption ? 40 : 20));
+  ctx.fillText('Navidad en la Pradera', textCenterX, textMidY - (trimmedCaption ? 40 : 20), textAreaW);
   ctx.shadowColor = 'transparent';
 
   if (trimmedCaption) {
@@ -1033,7 +920,7 @@ function truncateText(ctx, text, maxWidth) {
 /* Render principal y miniaturas de la galería                                */
 /* -------------------------------------------------------------------------- */
 
-export function renderFramedPhoto({
+export function renderFrame({
   canvas,
   frameId,
   userImage,
@@ -1041,16 +928,17 @@ export function renderFramedPhoto({
   transform,
   caption = '',
   aspectRatio = 'portrait',
+  width = 1080,
 }) {
-  const dims = ASPECT_RATIOS[aspectRatio] || ASPECT_RATIOS.portrait;
-  if (canvas.width !== dims.width || canvas.height !== dims.height) {
-    canvas.width = dims.width;
-    canvas.height = dims.height;
+  const { width: W, height: H } = ASPECT_RATIOS[aspectRatio];
+  const height = Math.round(width * H / W);
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
   }
 
   const ctx = canvas.getContext('2d');
-  const W = canvas.width;
-  const H = canvas.height;
+  ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
   const rect = getPhotoRect(frameId, W, H);
 
   ctx.clearRect(0, 0, W, H);
@@ -1060,14 +948,14 @@ export function renderFramedPhoto({
   else if (frameId === 'pradera') drawPraderaBackground(ctx, W, H);
   else drawPostalBackground(ctx, W, H);
 
-  // 2. Foto del usuario (o escena navideña demo) dentro de la ventana recortada
+  // 2. Foto o abertura transparente para el video en vivo
   ctx.save();
   roundedRectPath(ctx, rect.x, rect.y, rect.w, rect.h, rect.r);
   ctx.clip();
   if (userImage) {
     drawUserImage(ctx, userImage, rect, transform);
   } else {
-    drawPlaceholderScene(ctx, rect);
+    ctx.clearRect(rect.x, rect.y, rect.w, rect.h);
   }
   ctx.restore();
 
@@ -1077,26 +965,21 @@ export function renderFramedPhoto({
   else drawPostalOverlay(ctx, W, H, rect, logoImage, caption);
 }
 
-/**
- * Renderiza una miniatura nítida para la galería de marcos.
- */
-export function renderFrameThumbnail(thumbCanvas, frameId, logoImage, userImage = null, transform = null) {
-  const offscreen = document.createElement('canvas');
-  renderFramedPhoto({
-    canvas: offscreen,
-    frameId,
-    userImage,
-    logoImage,
-    transform: transform || { zoom: 1, offsetX: 0, offsetY: 0, rotation: 0 },
-    caption: '',
-    aspectRatio: 'portrait',
-  });
-
-  const tw = 240;
-  const th = 300;
-  thumbCanvas.width = tw;
-  thumbCanvas.height = th;
-  const tctx = thumbCanvas.getContext('2d');
-  tctx.clearRect(0, 0, tw, th);
-  tctx.drawImage(offscreen, 0, 0, tw, th);
+// Combinar el marco ya dibujado con la foto en el lienzo de exportación.
+export function composePhoto(canvas, overlay, frameId, image, transform) {
+  const { width, height } = overlay;
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, width, height);
+  if (image) {
+    const rect = getPhotoRect(frameId, width, height);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(rect.x, rect.y, rect.w, rect.h);
+    ctx.clip();
+    drawUserImage(ctx, image, rect, transform);
+    ctx.restore();
+  }
+  ctx.drawImage(overlay, 0, 0);
 }

@@ -1,40 +1,42 @@
-# 🎄 Navidad en Pradera del Hato — Marco para Fotos
+# 🎄 Navidad en Pradera del Hato
 
-Aplicación web **Svelte 5 + Vite** (100% frontend, sin servidor) optimizada para celular con un **stepper de 3 pasos sin scroll**:
+**[Abrir la aplicación en el celular](https://xthecapx.github.io/xmas-pic/)**
 
-1. **Foto:** toma una foto con tu celular, elige de la galería o usa cámara en vivo con marco, y ajústala arrastrando/pellizcando.
-2. **Marco:** elige entre **3 marcos navideños de Pradera del Hato** (*Navidad Clásica*, *Noche en la Pradera*, *Postal Dorada*) y agrega firma opcional (`Familia / Casa`).
-3. **Enviar:** comparte directo por **WhatsApp** o descarga la imagen en alta resolución.
+Crea una tarjeta navideña con tu foto y compártela en el grupo de WhatsApp de Pradera del Hato. La aplicación procesa la foto en tu dispositivo, sin subirla a un servidor.
 
-## 📅 Dinámica del concurso
+## Cómo crear tu tarjeta
 
-- **Envío de fotos:** hasta el **24 de diciembre a medianoche (11:59 p. m.)**.
-- **Votaciones por WhatsApp:** **25 de diciembre hasta la medianoche (11:59 p. m.)**.
-- **Premio:** por definir entre las familias de Pradera del Hato.
+1. **Foto.** Usa **Tomar foto**, **Galería** o **Cámara en vivo** para ver el marco mientras tomas la foto. Elige el formato vertical (4:5) o cuadrado (1:1). Arrastra la imagen, pellizca para acercarla o usa el control de zoom.
+2. **Marco.** Escoge *Navidad Clásica*, *Noche en la Pradera* o *Postal Dorada*. Puedes añadir una firma de hasta 34 caracteres, por ejemplo, «Familia Márquez · Casa 14».
+3. **Enviar.** Toca **Compartir por WhatsApp** y elige WhatsApp y el grupo del conjunto en el menú del celular. Si el navegador no permite compartir archivos, toca **Descargar foto**, abre WhatsApp y adjunta la imagen desde Descargas. El enlace **Abrir WhatsApp** solo prepara el mensaje.
 
-## 🧪 Desarrollo local
+La descarga es un JPEG de 1080 × 1350 píxeles en formato vertical o de 1080 × 1080 en formato cuadrado. Guarda la foto antes de cerrar o recargar la página.
+
+## Concurso
+
+- Recibimos fotos hasta el **24 de diciembre a las 11:59 p. m.**
+- Votamos en el grupo de WhatsApp el **25 de diciembre hasta las 11:59 p. m.**
+- Las familias de Pradera del Hato definirán el premio.
+
+## Desarrollo local
+
+El proyecto usa Svelte 5 y Vite. Para usar la misma versión de Node.js que el flujo de publicación, instala Node.js 22.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Compilar para producción:
+Para probar el encuadre de los tres marcos y comprobar la compilación de producción, ejecuta los siguientes comandos.
 
 ```bash
+node --test
 npm run build
 npm run preview
 ```
 
-## 🚀 Publicar en GitHub Pages
+Para probar la cámara en vivo y el menú de compartir en un celular, usa HTTPS y concede permiso para la cámara. Una dirección HTTP de la red local puede limitar estas funciones.
 
-1. Sube el proyecto a GitHub en la rama `main`:
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "feat: app Svelte de marcos navideños para Pradera del Hato"
-   git remote add origin https://github.com/<tu-usuario>/<tu-repo>.git
-   git push -u origin main
-   ```
-2. En GitHub, ve a **Settings → Pages** y en *Source* selecciona **GitHub Actions**.
-3. El flujo `.github/workflows/deploy-pages.yml` compila `./dist` y publica automáticamente en cada push a `main`.
+## Publicación
+
+En GitHub, selecciona **Settings → Pages → Source → GitHub Actions**. Cada envío a la rama `main` ejecuta [el flujo de publicación](.github/workflows/deploy-pages.yml), que compila el proyecto y publica `dist/` en [GitHub Pages](https://xthecapx.github.io/xmas-pic/).

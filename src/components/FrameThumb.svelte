@@ -1,13 +1,13 @@
 <script>
-  import { renderFrameThumbnail } from '../lib/frames.js';
+  import { renderFrame } from '../lib/frames.js';
 
-  let { frame, selected = false, logoImage = null, userImage = null, transform = null, fontsReady = false, onSelect } = $props();
+  let { frame, selected = false, logoImage = null, userImage = null, transform, aspectRatio, fontsReady = false, onSelect } = $props();
   let thumbCanvas = $state(null);
 
   $effect(() => {
     void fontsReady;
     if (!thumbCanvas) return;
-    renderFrameThumbnail(thumbCanvas, frame.id, logoImage, userImage, transform);
+    renderFrame({ canvas: thumbCanvas, frameId: frame.id, logoImage, userImage, transform, aspectRatio, width: 216 });
   });
 </script>
 
@@ -15,11 +15,10 @@
   type="button"
   class="thumb-card"
   class:is-selected={selected}
-  role="radio"
-  aria-checked={selected}
+  aria-pressed={selected}
   onclick={() => onSelect(frame.id)}
 >
-  <canvas bind:this={thumbCanvas} width="240" height="300"></canvas>
+  <canvas bind:this={thumbCanvas} width="216" height="270"></canvas>
   <span class="check" aria-hidden="true">✓</span>
   <span class="name">{frame.name}</span>
 </button>
@@ -27,6 +26,8 @@
 <style>
   .thumb-card {
     position: relative;
+    min-width: 0;
+    justify-content: center;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -51,12 +52,10 @@
 
   canvas {
     width: 100%;
-    max-height: 92px;
-    aspect-ratio: 4 / 5;
+    height: clamp(52px, 10dvh, 96px);
     object-fit: contain;
     border-radius: 8px;
     display: block;
-    background: #0b1c20;
   }
 
   .name {
@@ -89,5 +88,15 @@
   .thumb-card.is-selected .check {
     opacity: 1;
     transform: scale(1);
+  }
+  @media (max-height: 630px) {
+    canvas { height: 44px; }
+    .check { top: 3px; right: 3px; }
+  }
+
+  @media (max-height: 470px) {
+    canvas, .check { display: none; }
+    .thumb-card { min-height: 46px; }
+    .name { margin: 0; }
   }
 </style>

@@ -1,19 +1,16 @@
 <script>
   let { open = false, countdownText = '', onClose } = $props();
+  let dialog = $state(null);
+
+  $effect(() => {
+    if (open) dialog?.showModal();
+    else dialog?.close();
+  });
 </script>
 
-{#if open}
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class="backdrop" onclick={() => onClose?.()}>
-    <div
-      class="sheet"
-      role="dialog"
-      tabindex="-1"
-      aria-modal="true"
-      aria-label="Reglas del concurso navideño"
-      onclick={(e) => e.stopPropagation()}
-    >
+<dialog bind:this={dialog} aria-label="Reglas del concurso navideño" oncancel={onClose}
+  onclick={(event) => { if (event.target === dialog) onClose(); }}>
+    <div class="sheet">
       <div class="handle" aria-hidden="true"></div>
       <div class="sheet-head">
         <h2>Concurso Navideño · Pradera del Hato</h2>
@@ -26,20 +23,20 @@
       </div>
 
       <ol class="steps">
-        <li><strong>1. Toma o elige tu foto:</strong> tu casa, el árbol, el pesebre o en familia.</li>
-        <li><strong>2. Escoge un marco:</strong> 3 diseños de Pradera del Hato + firma opcional.</li>
-        <li><strong>3. Envía al WhatsApp:</strong> descárgala y compártela en el grupo del conjunto.</li>
-        <li><strong>4. Votaciones:</strong> recogemos los votos en WhatsApp al día siguiente.</li>
+        <li><strong>1. Toma o elige una foto</strong> de tu familia, tu casa, el árbol o el pesebre.</li>
+        <li><strong>2. Escoge un marco</strong> y añade una firma si quieres.</li>
+        <li><strong>3. Comparte la foto</strong> en el grupo de WhatsApp del conjunto. Si la descargas, recuerda adjuntarla.</li>
+        <li><strong>4. Vota en el grupo</strong> el 25 de diciembre.</li>
       </ol>
 
       <div class="dates-box">
         <div>
           <span class="label">📸 Cierre de fotos</span>
-          <strong>24 de diciembre · Medianoche (11:59 p. m.)</strong>
+          <strong>24 de diciembre · 11:59 p. m.</strong>
         </div>
         <div>
           <span class="label">🗳️ Votaciones en WhatsApp</span>
-          <strong>25 de diciembre · Hasta la medianoche</strong>
+          <strong>25 de diciembre · 11:59 p. m.</strong>
         </div>
         <div>
           <span class="label">🏆 Premio al ganador</span>
@@ -51,26 +48,27 @@
 
       <button type="button" class="done-btn" onclick={() => onClose?.()}>¡Entendido!</button>
     </div>
-  </div>
-{/if}
+</dialog>
 
 <style>
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 55;
+  dialog {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    max-width: 460px;
+    width: 100%;
+    max-height: 90dvh;
+    margin: auto auto 0;
+  }
+
+  dialog::backdrop {
     background: rgba(3, 12, 14, 0.78);
     backdrop-filter: blur(6px);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
   }
 
   @media (min-width: 640px) {
-    .backdrop {
-      align-items: center;
-      padding: 16px;
-    }
+    dialog { margin: auto; }
   }
 
   .sheet {
@@ -78,7 +76,7 @@
     max-width: 460px;
     max-height: 88dvh;
     overflow-y: auto;
-    background: #102a2f;
+    background: var(--surface);
     border: 1px solid var(--border-soft);
     border-radius: 22px 22px 0 0;
     padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
@@ -115,8 +113,8 @@
   }
 
   .close-btn {
-    width: 30px;
-    height: 30px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     border: 0;
     background: rgba(255, 255, 255, 0.12);

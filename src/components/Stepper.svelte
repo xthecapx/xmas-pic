@@ -17,6 +17,7 @@
       class="step-pill"
       class:is-active={isActive}
       class:is-done={isDone}
+      disabled={step.id === 3 && !hasPhoto}
       aria-current={isActive ? 'step' : undefined}
       onclick={() => onSelect(step.id)}
     >
@@ -31,73 +32,41 @@
 </nav>
 
 <style>
-  .stepper {
+  .stepper, button {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 14px 8px;
-    flex-shrink: 0;
+    gap: 7px;
   }
 
-  .step-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.05);
+  .stepper { justify-content: space-between; }
+  button {
+    background: none;
+    border: 0;
     color: var(--text-muted);
-    padding: 5px 11px 5px 6px;
-    border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.18s ease;
+    padding: 0 3px;
   }
 
   .step-num {
-    width: 20px;
-    height: 20px;
+    width: 25px;
+    height: 25px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-size: 0.72rem;
     font-weight: 800;
-    background: rgba(255, 255, 255, 0.12);
-    color: var(--text-main);
+    font-size: 0.78rem;
+    border: 1px solid #accfc56e;
   }
 
-  .step-pill.is-active {
-    background: rgba(236, 200, 108, 0.18);
-    border-color: var(--border-active);
-    color: #fffaf0;
-  }
-
-  .step-pill.is-active .step-num {
+  .is-active, .is-done { color: var(--gold); }
+  .is-active .step-num {
     background: var(--gold);
-    color: #1c1303;
+    color: #172b22;
+    box-shadow: 0 0 0 4px #edcd7a19;
   }
 
-  .step-pill.is-done {
-    border-color: rgba(120, 163, 68, 0.55);
-    color: #e4f2d8;
-  }
-
-  .step-pill.is-done .step-num {
-    background: #6da344;
-    color: #0b1f09;
-  }
-
-  .step-line {
-    width: 18px;
-    height: 2px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.15);
-    transition: background 0.2s ease;
-  }
-
-  .step-line.is-filled {
-    background: rgba(236, 200, 108, 0.7);
-  }
+  .is-done .step-num { border-color: var(--gold); }
+  .step-line { flex: 1; height: 1px; background: #c1e1d440; }
+  .is-filled { background: var(--gold); }
 </style>
