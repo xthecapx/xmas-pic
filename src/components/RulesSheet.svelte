@@ -1,48 +1,46 @@
 <script>
-  let { open = false, countdownText = '', onClose } = $props();
-  let dialog = $state(null);
+  import { onMount } from 'svelte';
+  let { rules, onClose } = $props();
+  let dialog;
+  let countdownText = $state('');
 
-  $effect(() => {
-    if (open) dialog?.showModal();
-    else dialog?.close();
+  onMount(() => {
+    dialog.showModal();
+    if (!rules.countdown) return;
+    const update = () => (countdownText = rules.countdown(new Date()));
+    update();
+    const timer = setInterval(update, 60_000);
+    return () => clearInterval(timer);
   });
 </script>
 
-<dialog bind:this={dialog} aria-label="Reglas del concurso navideño" oncancel={onClose}
+<dialog bind:this={dialog} aria-label={rules.title} oncancel={onClose}
   onclick={(event) => { if (event.target === dialog) onClose(); }}>
     <div class="sheet">
       <div class="handle" aria-hidden="true"></div>
       <div class="sheet-head">
-        <h2>Concurso Navideño · Pradera del Hato</h2>
+        <h2>{rules.title}</h2>
         <button type="button" class="close-btn" aria-label="Cerrar" onclick={() => onClose?.()}>✕</button>
       </div>
 
-      <div class="countdown-pill">
-        <span class="dot" aria-hidden="true"></span>
-        <span>{countdownText}</span>
-      </div>
-
+      {#if countdownText}
+        <div class="countdown-pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span>{countdownText}</span>
+        </div>
+      {/if}
       <ol class="steps">
-        <li><strong>1. Toma o elige una foto</strong> de tu familia, tu casa, el árbol o el pesebre.</li>
-        <li><strong>2. Escoge un marco</strong> y añade una firma si quieres.</li>
-        <li><strong>3. Comparte la foto</strong> en el grupo de WhatsApp del conjunto. Si la descargas, recuerda adjuntarla.</li>
-        <li><strong>4. Vota en el grupo</strong> el 25 de diciembre.</li>
+        {#each rules.steps as [title, text], i}
+          <li><strong>{i + 1}. {title}</strong> {text}</li>
+        {/each}
       </ol>
-
-      <div class="dates-box">
-        <div>
-          <span class="label">📸 Cierre de fotos</span>
-          <strong>24 de diciembre · 11:59 p. m.</strong>
+      {#if rules.details?.length}
+        <div class="dates-box">
+          {#each rules.details as [label, value]}
+            <div><span class="label">{label}</span><strong>{value}</strong></div>
+          {/each}
         </div>
-        <div>
-          <span class="label">🗳️ Votaciones en WhatsApp</span>
-          <strong>25 de diciembre · 11:59 p. m.</strong>
-        </div>
-        <div>
-          <span class="label">🏆 Premio al ganador</span>
-          <strong>Por definir entre las familias</strong>
-        </div>
-      </div>
+      {/if}
 
       <p class="privacy">🔒 Tus fotos se procesan solo en tu celular y nunca se suben a servidores.</p>
 

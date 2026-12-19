@@ -1,13 +1,13 @@
 <script>
   import { renderFrame } from '../lib/frames.js';
 
-  let { frame, selected = false, logoImage = null, userImage = null, transform, aspectRatio, fontsReady = false, onSelect } = $props();
+  let { frame, caption, selected = false, logoImage = null, userImage = null, transform, aspectRatio, fontsReady = false, onSelect } = $props();
   let thumbCanvas = $state(null);
 
   $effect(() => {
     void fontsReady;
     if (!thumbCanvas) return;
-    renderFrame({ canvas: thumbCanvas, frameId: frame.id, logoImage, userImage, transform, aspectRatio, width: 216 });
+    renderFrame({ canvas: thumbCanvas, frameId: frame.id, caption, logoImage, userImage, transform, aspectRatio, width: 216 });
   });
 </script>
 

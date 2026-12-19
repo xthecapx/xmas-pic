@@ -2,6 +2,9 @@
   let { name, size = 20 } = $props();
 
   const paths = {
+    external: "M6 18 18 6M7 6h11v11",
+    qr: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m0 4h-4m-3-3v3m7-7v1",
+    share: "M12 15V3m-5 5 5-5 5 5M4 12v9h16v-9",
     camera: 'M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
     gallery: 'M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3Z M3 17l5-5 4 4 4-5 5 5 M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
     video: 'M4 6h10q2 0 2 2v8q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z M16 10l6-4v12l-6-4',

@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { events, eventPath, eventUrl, resolvePage } from '../src/events/index.js';
+import { validateEvents } from '../src/events/build.js';
+import { frameById, getPhotoRect } from '../src/lib/frames.js';
+
+const [pradera, academy] = events;
+
+test('la portada y las rutas directas son distintas', () => {
+  assert.ok(resolvePage('').home);
+  assert.ok(resolvePage('index.html').home);
+  for (const event of events) {
+    const path = eventPath(event);
+    assert.equal(resolvePage(path).event, event);
+    assert.equal(resolvePage(path + 'index.html').event, event);
+    assert.equal(resolvePage(path.slice(0, -1)).event, event);
+    assert.equal(eventUrl(event), 'https://xthecapx.github.io/xmas-pic/' + path);
+  }
+  for (const path of ['404.html', 'e/desconocido/', 'e/pradera-del-hatoindex.html']) {
+    const page = resolvePage(path);
+    assert.ok(!page.home && !page.event);
+  }
+});
+
+test('la configuración exige rutas únicas, marcos conocidos y recursos locales', () => {
+  validateEvents(events);
+  assert.throws(() => validateEvents([...events, pradera]));
+  for (const invalid of [
+    { slug: '../' },
+    { frames: [] },
+    { frames: ['fake'] },
+    { frames: ['postal', 'postal'] },
+    { logo: 'missing.png' },
+  ]) {
+    assert.throws(() => validateEvents([{ ...academy, ...invalid }]));
+  }
+  assert.throws(() => frameById('fake'));
+  assert.throws(() => getPhotoRect('fake', 1080, 1080));
+});
+
+test('los eventos conservan sus marcos y mensajes propios', () => {
+  assert.deepEqual(pradera.frames, ['clasica', 'pradera', 'postal']);
+  assert.deepEqual(academy.frames, ['tatami', 'esquina', 'impulso', 'pulso']);
+  assert.ok(!academy.rules && !academy.whatsapp);
+  assert.match(academy.message('Juan'), /Juan.*\n@colombia.academy/);
+  assert.doesNotMatch(academy.message(''), /Pradera/);
+  assert.match(pradera.message('Familia Díaz'), /Familia Díaz en Pradera del Hato/);
+});
+
+test('el concurso anual distingue recepción, votación y cierre', () => {
+  const { countdown } = pradera.rules;
+  assert.match(countdown(new Date(2026, 11, 24, 23, 59)), /enviar/);
+  assert.match(countdown(new Date(2026, 11, 25)), /votaciones/);
+  assert.match(countdown(new Date(2026, 11, 26)), /Feliz Navidad 2026/);
+  assert.match(countdown(new Date(2027, 11, 20)), /Cierre fotos/);
+});

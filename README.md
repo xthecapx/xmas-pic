@@ -1,42 +1,56 @@
-# 🎄 Navidad en Pradera del Hato
+# Xmas Pic
 
-**[Abrir la aplicación en el celular](https://xthecapx.github.io/xmas-pic/)**
+Aplicación de fotos con marcos creada por **Thecap**. [Sigue a @thecap_anonimo en Twitter](https://x.com/thecap_anonimo) o [contribuye en GitHub](https://github.com/xthecapx/xmas-pic).
 
-Crea una tarjeta navideña con tu foto y compártela en el grupo de WhatsApp de Pradera del Hato. La aplicación procesa la foto en tu dispositivo, sin subirla a un servidor.
+La [portada](https://xthecapx.github.io/xmas-pic/) muestra los eventos disponibles. Para invitar a alguien a un evento específico, usa su enlace directo o abre **QR** en su encabezado. Puedes mostrar el código, copiar el enlace o descargar el PNG para pantallas y el SVG para imprimir.
 
-## Cómo crear tu tarjeta
+| Evento | Marcos | Código QR |
+| --- | --- | --- |
+| [Navidad en Pradera del Hato](https://xthecapx.github.io/xmas-pic/e/pradera-del-hato/) | Navidad Clásica, Noche en la Pradera, Postal Dorada | [PNG](https://xthecapx.github.io/xmas-pic/e/pradera-del-hato/qr.png) · [SVG](https://xthecapx.github.io/xmas-pic/e/pradera-del-hato/qr.svg) |
+| [Navidad en Colombia Academy](https://xthecapx.github.io/xmas-pic/e/colombia-academy/) | Tatami, Esquina, Impulso, Pulso | [PNG](https://xthecapx.github.io/xmas-pic/e/colombia-academy/qr.png) · [SVG](https://xthecapx.github.io/xmas-pic/e/colombia-academy/qr.svg) |
 
-1. **Foto.** Usa **Tomar foto**, **Galería** o **Cámara en vivo** para ver el marco mientras tomas la foto. Elige el formato vertical (4:5) o cuadrado (1:1). Arrastra la imagen, pellizca para acercarla o usa el control de zoom.
-2. **Marco.** Escoge *Navidad Clásica*, *Noche en la Pradera* o *Postal Dorada*. Puedes añadir una firma de hasta 34 caracteres, por ejemplo, «Familia Márquez · Casa 14».
-3. **Enviar.** Toca **Compartir por WhatsApp** y elige WhatsApp y el grupo del conjunto en el menú del celular. Si el navegador no permite compartir archivos, toca **Descargar foto**, abre WhatsApp y adjunta la imagen desde Descargas. El enlace **Abrir WhatsApp** solo prepara el mensaje.
+## Cómo crear y compartir tu foto
 
-La descarga es un JPEG de 1080 × 1350 píxeles en formato vertical o de 1080 × 1080 en formato cuadrado. Guarda la foto antes de cerrar o recargar la página.
+1. **Foto.** Usa **Tomar foto**, **Galería** o **Cámara en vivo**. Para ver el marco antes de tomar la foto, usa **Ver marcos**, selecciona uno y vuelve a **Foto**. Elige vertical (4:5) o cuadrado (1:1). Arrastra, pellizca, gira o ajusta el zoom.
+2. **Marco.** Elige tu diseño y añade una firma opcional de hasta 34 caracteres.
+3. **Enviar.** Comparte el JPEG desde el menú del dispositivo. Las apps disponibles dependen del navegador y del teléfono. Usa **Copiar texto** si quieres pegar el mensaje en tu publicación. Si tu red social no aparece, descarga la foto y adjúntala desde la app. El enlace de WhatsApp para texto solo prepara el mensaje.
 
-## Concurso
+El JPEG mide 1080 × 1350 o 1080 × 1080 píxeles. La aplicación procesa la foto en tu dispositivo. Guarda la imagen antes de cerrar, recargar o volver a la portada.
 
-- Recibimos fotos hasta el **24 de diciembre a las 11:59 p. m.**
-- Votamos en el grupo de WhatsApp el **25 de diciembre hasta las 11:59 p. m.**
+## Concurso de Pradera del Hato
+
+- Recibimos fotos en el grupo de WhatsApp del conjunto hasta el **24 de diciembre a las 11:59 p. m.**
+- Votamos en el grupo el **25 de diciembre hasta las 11:59 p. m.**
 - Las familias de Pradera del Hato definirán el premio.
 
-## Desarrollo local
+Colombia Academy es un evento sin concurso. Los emblemas y las fotos de muestra de sus cuatro programas provienen de [Colombia Academy](https://www.colombiaacademy.com/).
 
-El proyecto usa Svelte 5 y Vite. Para usar la misma versión de Node.js que el flujo de publicación, instala Node.js 22.
+## Cómo agregar un evento
+
+1. Guarda los recursos en una carpeta dentro de `public/images/`. Usa archivos locales para que el navegador pueda exportar el lienzo.
+2. En [src/events/index.js](src/events/index.js), copia una entrada de `events`. El orden de la lista determina el orden de las tarjetas. Elige un `slug` único en minúsculas con números o guiones. Consérvalo después de imprimir el QR.
+3. Ajusta el nombre, la descripción, el tema, el color, el ícono, el logo, la portada, la firma y el mensaje. El primer ID de `frames` es el marco inicial. Si omites `samples`, se usa la portada como ejemplo. Para crear arte nuevo, registra su geometría, fondo y decoración en [src/lib/frames.js](src/lib/frames.js). Los marcos de la academia están en [src/lib/academy.js](src/lib/academy.js).
+4. Omite `rules` para un evento sin concurso. Para mostrar reglas, incluye `title` y `steps`. Los detalles y la función `countdown` son opcionales. El campo `whatsapp` activa las instrucciones para el grupo.
+5. Compila y publica. El sitio genera `dist/e/<slug>/index.html`, `qr.png` y `qr.svg` en la misma carpeta. Los QR siempre usan la URL pública configurada en `site`, incluso durante el desarrollo. Confirma el destino en un teléfono después de publicar y antes de imprimir.
+
+## Desarrollo y publicación
+
+Usa Node.js 22 con Svelte 5 y Vite.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Para probar el encuadre de los tres marcos y comprobar la compilación de producción, ejecuta los siguientes comandos.
+Para comprobar la geometría, el sitio estático y el contenido de los códigos QR, ejecuta lo siguiente.
 
 ```bash
 node --test
 npm run build
+node scripts/check-build.js
 npm run preview
 ```
 
-Para probar la cámara en vivo y el menú de compartir en un celular, usa HTTPS y concede permiso para la cámara. Una dirección HTTP de la red local puede limitar estas funciones.
+La vista previa usa la ruta `/xmas-pic/`. En un teléfono, usa HTTPS y concede permiso para probar la cámara en vivo. Comprueba la galería, la descarga y el menú de compartir en Safari de iOS y Chrome de Android.
 
-## Publicación
-
-En GitHub, selecciona **Settings → Pages → Source → GitHub Actions**. Cada envío a la rama `main` ejecuta [el flujo de publicación](.github/workflows/deploy-pages.yml), que compila el proyecto y publica `dist/` en [GitHub Pages](https://xthecapx.github.io/xmas-pic/).
+En GitHub, selecciona **Settings → Pages → Source → GitHub Actions**. Cada envío a `main` ejecuta [el flujo de publicación](.github/workflows/deploy-pages.yml), verifica el proyecto y publica `dist/`. Para revertir una publicación se puede volver a ejecutar el flujo de la versión anterior.

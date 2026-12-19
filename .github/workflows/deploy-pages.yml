@@ -30,8 +30,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test events and frames
+        run: node --test
+
       - name: Build static site
         run: npm run build
+
+      - name: Verify published pages and QR codes
+        run: node scripts/check-build.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

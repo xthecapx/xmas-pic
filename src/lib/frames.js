@@ -1,7 +1,9 @@
 /**
- * Marcos navideños oficiales para Pradera del Hato (Piedecuesta).
+ * Marcos de los eventos.
  * Renderizado vectorial en HTML5 Canvas de alta resolución (1080x1350 o 1080x1080).
  */
+
+import { academyFrames, academyRect, drawAcademy } from './academy.js';
 
 export const CURRENT_YEAR = new Date().getFullYear();
 
@@ -13,6 +15,9 @@ export const ASPECT_RATIOS = {
 export const FRAMES = [
   {
     id: 'clasica',
+    rect: praderaRect(0.056, 0.058, 0.205, 0.235, 26),
+    background: drawClasicaBackground,
+    overlay: drawClasicaOverlay,
     name: 'Navidad Clásica',
     tagline: 'Pino, rojo y luces cálidas',
     badge: 'Tradicional',
@@ -20,6 +25,9 @@ export const FRAMES = [
   },
   {
     id: 'pradera',
+    rect: praderaRect(0.052, 0.052, 0.21, 0.24, 30),
+    background: drawPraderaBackground,
+    overlay: drawPraderaOverlay,
     name: 'Noche en la Pradera',
     tagline: 'Azul Pradera, nieve y oro',
     badge: 'Identidad',
@@ -27,12 +35,32 @@ export const FRAMES = [
   },
   {
     id: 'postal',
+    rect: praderaRect(0.054, 0.05, 0.225, 0.255, 14),
+    background: drawPostalBackground,
+    overlay: drawPostalOverlay,
     name: 'Postal Dorada',
     tagline: 'Estilo tarjeta botánica',
     badge: 'Elegante',
     swatches: ['#F9F4E8', '#23533A', '#C89B3C'],
   },
+  ...academyFrames.map(frame => ({
+    ...frame,
+    background(ctx, w, h) {
+      ctx.fillStyle = frame.color;
+      ctx.fillRect(0, 0, w, h);
+    },
+    overlay(ctx, w, h, rect, logo, caption) {
+      drawAcademy(ctx, frame, w, h, logo, caption);
+    },
+    rect: (w, h) => academyRect(frame, w, h),
+  })),
 ];
+
+export function frameById(id) {
+  const frame = FRAMES.find(item => item.id === id);
+  if (!frame) throw new Error('Marco desconocido: ' + id);
+  return frame;
+}
 
 /* -------------------------------------------------------------------------- */
 /* Helpers geométricos y de dibujo                                            */
@@ -408,42 +436,17 @@ function drawBotanicalSprig(ctx, x, y, angle, scale = 1, flipY = false) {
 /* Ventana de foto por marco                                                  */
 /* -------------------------------------------------------------------------- */
 
-export function getPhotoRect(frameId, W, H) {
-  if (frameId === 'clasica') {
-    const padX = Math.round(W * 0.056);
-    const padTop = Math.round(H * 0.058);
-    const footerH = Math.round(H * (H > W ? 0.205 : 0.235));
-    return {
-      x: padX,
-      y: padTop,
-      w: W - padX * 2,
-      h: H - padTop - footerH,
-      r: 26,
-    };
-  }
-  if (frameId === 'pradera') {
-    const padX = Math.round(W * 0.052);
-    const padTop = Math.round(H * 0.052);
-    const footerH = Math.round(H * (H > W ? 0.21 : 0.24));
-    return {
-      x: padX,
-      y: padTop,
-      w: W - padX * 2,
-      h: H - padTop - footerH,
-      r: 30,
-    };
-  }
-  // 'postal'
-  const padX = Math.round(W * 0.054);
-  const padTop = Math.round(H * 0.05);
-  const footerH = Math.round(H * (H > W ? 0.225 : 0.255));
-  return {
-    x: padX,
-    y: padTop,
-    w: W - padX * 2,
-    h: H - padTop - footerH,
-    r: 14,
+function praderaRect(side, top, portraitFooter, squareFooter, radius) {
+  return (width, height) => {
+    const x = Math.round(width * side);
+    const y = Math.round(height * top);
+    const footer = Math.round(height * (height > width ? portraitFooter : squareFooter));
+    return { x, y, w: width - 2 * x, h: height - y - footer, r: radius };
   };
+}
+
+export function getPhotoRect(frameId, width, height) {
+  return frameById(frameId).rect(width, height);
 }
 
 // Limitar el desplazamiento a la parte de la imagen que sobra en cada eje.
@@ -939,14 +942,13 @@ export function renderFrame({
 
   const ctx = canvas.getContext('2d');
   ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
-  const rect = getPhotoRect(frameId, W, H);
+  const frame = frameById(frameId);
+  const rect = frame.rect(W, H);
 
   ctx.clearRect(0, 0, W, H);
 
   // 1. Fondo del marco
-  if (frameId === 'clasica') drawClasicaBackground(ctx, W, H);
-  else if (frameId === 'pradera') drawPraderaBackground(ctx, W, H);
-  else drawPostalBackground(ctx, W, H);
+  frame.background(ctx, W, H);
 
   // 2. Foto o abertura transparente para el video en vivo
   ctx.save();
@@ -960,9 +962,7 @@ export function renderFrame({
   ctx.restore();
 
   // 3. Decoración, bordes, logo oficial y tipografía
-  if (frameId === 'clasica') drawClasicaOverlay(ctx, W, H, rect, logoImage, caption);
-  else if (frameId === 'pradera') drawPraderaOverlay(ctx, W, H, rect, logoImage, caption);
-  else drawPostalOverlay(ctx, W, H, rect, logoImage, caption);
+  frame.overlay(ctx, W, H, rect, logoImage, caption);
 }
 
 // Combinar el marco ya dibujado con la foto en el lienzo de exportación.

@@ -2,7 +2,7 @@
   import { ASPECT_RATIOS, getPhotoRect, renderFrame } from '../lib/frames.js';
   import Icon from './Icon.svelte';
 
-  let { frameId, logoImage, caption, aspectRatio, onCapture, onClose, onFallback } = $props();
+  let { fontsReady, frameId, logoImage, caption, aspectRatio, onCapture, onClose, onFallback } = $props();
 
   let dialog;
   let videoEl = $state(null);
@@ -18,6 +18,7 @@
   });
 
   $effect(() => {
+    void fontsReady;
     if (overlayEl) renderFrame({ canvas: overlayEl, frameId, logoImage, caption, aspectRatio });
   });
 

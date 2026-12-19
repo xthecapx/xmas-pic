@@ -2,7 +2,7 @@
   import { getPhotoRect, renderFrame, composePhoto } from '../lib/frames.js';
 
   let {
-    frameId = 'clasica',
+    frameId,
     userImage = null,
     sampleImage,
     logoImage = null,
@@ -94,7 +94,7 @@
       bind:this={canvasEl}
       width="1080"
       height={aspectRatio === 'square' ? 1080 : 1350}
-      aria-label={userImage ? 'Vista previa de tu foto navideña' : 'Ejemplo de marco con un árbol de Navidad'}
+      aria-label={userImage ? 'Vista previa de tu foto' : 'Ejemplo de foto con marco'}
     ></canvas>
   </div>
 </div>
