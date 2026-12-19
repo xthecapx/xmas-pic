@@ -71,3 +71,16 @@ test('Nativa permite compartir una foto con o sin firma y sin concurso', () => {
   assert.match(event.message(''), /¡Feliz Navidad!.*\n@nativasaboresdeorigen #NavidadConNativa/);
   assert.equal(eventUrl(event), 'https://xthecapx.github.io/xmas-pic/e/nativa-chimichurri/');
 });
+
+test('SID ofrece cuatro postales con firma opcional y fotos de muestra distintas', () => {
+  const { event } = resolvePage('e/soluciones-del-dolor/');
+  assert.equal(eventUrl(event), 'https://xthecapx.github.io/xmas-pic/e/soluciones-del-dolor/');
+  assert.deepEqual(event.frames, ['dr-cure', 'alivio', 'abrazo', 'ritmo']);
+  const samples = event.frames.map(id => event.samples[id]);
+  assert.ok(samples.every(Boolean));
+  assert.equal(new Set(samples).size, 4);
+  assert.ok(!event.rules && !event.whatsapp);
+  assert.equal(event.instagram, 'solucionesdeldolor');
+  assert.match(event.message('Familia Pérez'), /de parte de Familia Pérez!/);
+  assert.match(event.message(''), /¡Feliz Navidad!.*\n@solucionesdeldolor #NavidadConSID/);
+});

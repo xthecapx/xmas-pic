@@ -9,6 +9,7 @@ La [portada](https://xthecapx.github.io/xmas-pic/) muestra los eventos disponibl
 | [Navidad en Pradera del Hato](https://xthecapx.github.io/xmas-pic/e/pradera-del-hato/) | Navidad Clásica, Noche en la Pradera, Postal Dorada | [PNG](https://xthecapx.github.io/xmas-pic/e/pradera-del-hato/qr.png) · [SVG](https://xthecapx.github.io/xmas-pic/e/pradera-del-hato/qr.svg) |
 | [Navidad en Colombia Academy](https://xthecapx.github.io/xmas-pic/e/colombia-academy/) | Tatami, Esquina, Impulso, Pulso | [PNG](https://xthecapx.github.io/xmas-pic/e/colombia-academy/qr.png) · [SVG](https://xthecapx.github.io/xmas-pic/e/colombia-academy/qr.svg) |
 | [Navidad con Nativa](https://xthecapx.github.io/xmas-pic/e/nativa-chimichurri/) | Tradición, Picante, Ahumado, Origen | [PNG](https://xthecapx.github.io/xmas-pic/e/nativa-chimichurri/qr.png) · [SVG](https://xthecapx.github.io/xmas-pic/e/nativa-chimichurri/qr.svg) |
+| [Navidad con el Dr. Cure](https://xthecapx.github.io/xmas-pic/e/soluciones-del-dolor/) | Dr. Cure, Alivio, Abrazo, Ritmo | [PNG](https://xthecapx.github.io/xmas-pic/e/soluciones-del-dolor/qr.png) · [SVG](https://xthecapx.github.io/xmas-pic/e/soluciones-del-dolor/qr.svg) |
 
 ## Cómo crear y compartir tu foto
 
@@ -36,6 +37,29 @@ El [logo](public/images/nativa/logo.png) y las referencias de los tres sabores p
 <summary>Instrucciones utilizadas para generar la portada de Nativa</summary>
 
 Create a premium, photorealistic Christmas table photograph in landscape 3:2. Use references 1, 2, 3 as the exact product packaging for three Nativa chimichurri jars, one of each, side by side at center. Preserve their gold lids, twine, tall rectangular glass, herb textures, label illustrations and Spanish text NATIVA / SABORES DE ORIGEN / CHIMICHURRI TRADICIONAL (green), CHIMICHURRI PICANTE (red), CHIMICHURRI AHUMADO (black). Keep all jars inside the middle 58% width and middle 64% height to allow cropping. A beautifully lit festive evening Colombian family dinner table, rustic dark wood board, fresh parsley, small red chili peppers, warm candle at side, pine branches, red and gold Christmas baubles, golden bokeh of a decorated Christmas tree behind. Eye level, luminous amber highlights and deep forest green shadows, intimate and appetizing. No people, no extra text, no overlays, no watermark.
+
+</details>
+
+### Navidad con el Dr. Cure
+
+Los [cuatro marcos de SID](src/lib/sid.js) usan el logo de [Facebook](https://www.facebook.com/profile.php?id=61577376162659). El ícono navideño viene de [@solucionesdeldolor](https://www.instagram.com/solucionesdeldolor/). La foto del parque proviene de [Soluciones Integrales del Dolor](https://sidsas.com/).
+
+La [selfi navideña](public/images/sid/selfie.webp) y las escenas de [Abrazo](public/images/sid/abrazo.webp) y [Ritmo](public/images/sid/baile.webp) son ejemplos ficticios generados con la herramienta integrada de imágenes de ChatGPT. La foto personal sustituye las muestras al tomarla o seleccionarla.
+
+<details>
+<summary>Instrucciones utilizadas para las tres escenas navideñas</summary>
+
+**Selfi navideña**
+
+One square, natural, candid Christmas phone selfie for a Colombian photo booth demo. An entirely fictional young adult Colombian man, about 30, warm caramel skin, short curly black hair, light stubble, wearing a red and white Santa hat and a casual light-blue linen shirt in tropical Barranquilla. Beaming with a genuine easygoing smile looking into the camera, standing slightly off center at a family party. Medium close shot from mid chest up, shot at arm's length. Keep the entire hat including the white pompom inside the central 72 percent height of the square. On the other side of him, a lush green Christmas tree with rich red and gold baubles and soft glowing warm fairy lights in a warmly lit home. Natural skin texture, sharp bright eyes, realistic phone photography, no text, no labels, no borders, no medical context, no other people.
+
+**Abrazo**
+
+Create one square, beautiful documentary-style Christmas family photograph for a greeting card photo booth demo. A spontaneous affectionate shoulder-up hug between a smiling Colombian grandmother with short silver curls in airy pale blue linen and her grown daughter in a red summer dress, cheek to cheek, eyes crinkling in joyful laughter. Realistic textured skin and natural anatomy. At home in Barranquilla, December evening, golden bokeh from a Christmas tree with teal and gold ornaments behind them at left. Their two faces close together near the center of the picture with generous space above their hair, both faces entirely inside the central 55% height. A candid family phone photo, glowing warm highlights, expressive faces, no branding, text, frame, medical equipment or overlays.
+
+**Ritmo**
+
+One square candid lifestyle photograph for a photo booth example. A joyful Colombian couple in their late 50s dancing salsa together on a lush Barranquilla patio at Christmas in the blue hour, mid-distance waist-up, natural hands clasped in dance position, smiling at each other in profile, both faces visible. She wears a festive flowing coral dress and gold earrings, he wears a relaxed white linen guayabera. Their faces centered in the middle horizontal band, leave headroom above both heads. Deep turquoise evening sky, palm fronds, golden strings of fairy lights crossing overhead, a glowing Christmas tree with red baubles in the background, a few small Colombian Christmas lanterns. Documentary camera realism, warm glow, dynamic movement, genuine expressions, distinct composition, vibrant colors. No text, no logos, no frame, no overlays.
 
 </details>
 

@@ -37,12 +37,12 @@
       {#each events as event (event.slug)}
         <li>
           <a class="card" href={asset(eventPath(event))} style:background={event.color}>
-            <div class="cover" class:nativa={event.theme === 'nativa'}>
+            <div class="cover" class:nativa={event.theme === 'nativa'} class:sid={event.theme === 'sid'}>
               <img class="photo" src={asset(event.cover)} alt="" />
               {#if event.theme === 'academy'}
                 <canvas width="1080" height="270" aria-hidden="true" use:decorate></canvas>
               {/if}
-              <img class="badge" class:compact={event.theme === 'academy' || event.theme === 'nativa'} src={asset(event.icon)} alt="" />
+              <img class="badge" class:compact={event.theme !== 'pradera'} src={asset(event.icon)} alt="" />
             </div>
             <div class="details">
               <div>
@@ -102,6 +102,7 @@
   .photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .cover:has(canvas) .photo { object-position: 50% 20%; }
   .nativa .photo { object-position: center; }
+  .sid .photo { object-position: 50% 42%; }
   canvas { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
   .badge { position: absolute; width: 11%; aspect-ratio: 1; object-fit: contain; background: white; padding: 1%; bottom: 6%; left: 3%; border-radius: 50%; }
   .compact { padding: 0; }
@@ -118,9 +119,11 @@
   footer a { display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
   footer a:first-of-type { color: #b73520; }
   @media(min-width: 1000px) {
-    ul { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-    .cover { aspect-ratio: 1.6; }
-    .details { padding: 18px 15px; }
+    main { padding: 30px 0; }
+    .intro { margin-bottom: 28px; }
+    ul { gap: 22px; }
+    .cover { aspect-ratio: 2.55; }
+    .details { padding: 14px 18px; }
     .details p { font-size: clamp(13px, 1.15vw, 14px); }
     h2 { font-size: clamp(16px, 1.6vw, 19px); }
     .arrow { width: 34px; }

@@ -5,6 +5,7 @@
 
 import { academyFrames, academyRect, drawAcademy } from './academy.js';
 import { nativaFrames } from './nativa.js';
+import { sidFrames } from './sid.js';
 
 export const CURRENT_YEAR = new Date().getFullYear();
 
@@ -56,6 +57,7 @@ export const FRAMES = [
     rect: (w, h) => academyRect(frame, w, h),
   })),
   ...nativaFrames,
+  ...sidFrames,
 ];
 
 export function frameById(id) {

@@ -327,3 +327,17 @@ h1 { font-size: clamp(1rem, 4.8vw, 1.28rem); }
 [data-theme="nativa"] .btn-red { background: #ae321d; border-color: #e3794e; }
 [data-theme="nativa"] .thumb-card, [data-theme="nativa"] .caption-wrap input { background: #241b13; }
 [data-theme="nativa"] .caption-wrap input::placeholder { color: var(--text-muted); }
+
+:root[data-theme="sid"] {
+  --surface: #0e3862;
+  --gold: #ffdc93;
+  --border-active: #8be7ff;
+  --text-muted: #c6e3f5;
+  --text-main: #f6fcff;
+  background: #061c35;
+}
+[data-theme="sid"] body { background: radial-gradient(ellipse at 50% 35%, #09679b, #0c365b 53%, #061c35 95%); }
+[data-theme="sid"] .brand img { height: auto; border-radius: 50%; }
+[data-theme="sid"] .btn-red { background: #a4253e; border-color: #ff96a7; }
+[data-theme="sid"] .thumb-card, [data-theme="sid"] .caption-wrap input { background: #082744; }
+[data-theme="sid"] .caption-wrap input::placeholder { color: var(--text-muted); }

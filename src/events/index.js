@@ -2,6 +2,7 @@ export const site = 'https://xthecapx.github.io/xmas-pic/';
 export const twitter = 'https://x.com/thecap_anonimo';
 export const github = 'https://github.com/xthecapx/xmas-pic';
 export const nativaInstagram = 'nativasaboresdeorigen';
+export const sidInstagram = 'solucionesdeldolor';
 
 export const events = [
   {
@@ -98,6 +99,35 @@ export const events = [
     instagram: nativaInstagram,
     message: (name) =>
       `🎄 ¡Feliz Navidad${name ? ' de parte de ' + name : ''}! Nativa pega con todo.\n@${nativaInstagram} #NavidadConNativa`,
+  },
+  {
+    slug: 'soluciones-del-dolor',
+    brand: 'SID · Dr. Nelson Cure',
+    title: 'Navidad con el Dr. Cure',
+    subtitle: 'Navidad',
+    prompt: 'Tu postal de Navidad',
+    filename: 'navidad-',
+    description: 'Soluciones Integrales del Dolor',
+    theme: 'sid',
+    color: '#095593',
+    icon: 'images/sid/navidad.jpg',
+    logo: 'images/sid/logo.png',
+    cover: 'images/sid/baile.webp',
+    frames: ['dr-cure', 'alivio', 'abrazo', 'ritmo'],
+    samples: {
+      'dr-cure': 'images/sid/selfie.webp',
+      alivio: 'images/sid/parque.webp',
+      abrazo: 'images/sid/abrazo.webp',
+      ritmo: 'images/sid/baile.webp',
+    },
+    sampleOffsets: {
+      'dr-cure': { offsetY: 125 },
+      abrazo: { offsetY: -90 },
+    },
+    signature: 'Firma opcional · Nombre o familia',
+    instagram: sidInstagram,
+    message: (name) =>
+      `🎄 ¡Feliz Navidad${name ? ' de parte de ' + name : ''}! Por más abrazos y menos dolor.\n@${sidInstagram} #NavidadConSID`,
   },
 ];
 
