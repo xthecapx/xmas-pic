@@ -1,7 +1,7 @@
 <script>
   import { asset, events, eventPath, twitter, github } from './events/index.js';
   import Icon from './components/Icon.svelte';
-  import { drawGarland } from './lib/academy.js';
+  import { drawGarland } from './lib/festive.js';
 
   let { missing } = $props();
 
@@ -37,12 +37,12 @@
       {#each events as event (event.slug)}
         <li>
           <a class="card" href={asset(eventPath(event))} style:background={event.color}>
-            <div class="cover">
+            <div class="cover" class:nativa={event.theme === 'nativa'}>
               <img class="photo" src={asset(event.cover)} alt="" />
               {#if event.theme === 'academy'}
                 <canvas width="1080" height="270" aria-hidden="true" use:decorate></canvas>
               {/if}
-              <img class="badge" class:compact={event.theme === 'academy'} src={asset(event.icon)} alt="" />
+              <img class="badge" class:compact={event.theme === 'academy' || event.theme === 'nativa'} src={asset(event.icon)} alt="" />
             </div>
             <div class="details">
               <div>
@@ -101,6 +101,7 @@
   .cover { position: relative; aspect-ratio: 2; overflow: hidden; }
   .photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
   .cover:has(canvas) .photo { object-position: 50% 20%; }
+  .nativa .photo { object-position: center; }
   canvas { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; }
   .badge { position: absolute; width: 11%; aspect-ratio: 1; object-fit: contain; background: white; padding: 1%; bottom: 6%; left: 3%; border-radius: 50%; }
   .compact { padding: 0; }
@@ -116,6 +117,17 @@
   footer { padding: 18px 0 24px; border-top: 1px solid #e0dcd1; font-size: clamp(.8rem,1.5vw,1rem); }
   footer a { display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
   footer a:first-of-type { color: #b73520; }
+  @media(min-width: 1000px) {
+    ul { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .cover { aspect-ratio: 1.6; }
+    .details { padding: 18px 15px; }
+    .details p { font-size: clamp(13px, 1.15vw, 14px); }
+    h2 { font-size: clamp(16px, 1.6vw, 19px); }
+    .arrow { width: 34px; }
+  }
+  @media(min-width: 741px) and (max-width: 999px) {
+    li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: 48.5%; }
+  }
   @media(max-width: 740px) {
     .home { max-width: 500px; }
     header { padding: 14px 0; }

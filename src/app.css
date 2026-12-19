@@ -314,3 +314,16 @@ h1 { font-size: clamp(1rem, 4.8vw, 1.28rem); }
 [data-theme="academy"] h1, [data-theme="academy"] .app-shell > h2 { font-family: Montserrat, sans-serif; font-weight: 900; letter-spacing: -.04em; }
 [data-theme="academy"] .btn-red { background: #204fdd; border-color: #749dff; }
 [data-theme="academy"] .thumb-card, [data-theme="academy"] .caption-wrap input { background: #081634; }
+
+:root[data-theme="nativa"] {
+  --surface: #392a1e;
+  --gold: #ffda85;
+  --border-active: #ffda85;
+  --text-muted: #e6d6bc;
+  background: #1e1811;
+}
+[data-theme="nativa"] body { background: radial-gradient(ellipse at 50% 35%, #644126, #352719 50%, #1e1811 95%); }
+[data-theme="nativa"] .brand img { border-radius: 50%; height: auto; }
+[data-theme="nativa"] .btn-red { background: #ae321d; border-color: #e3794e; }
+[data-theme="nativa"] .thumb-card, [data-theme="nativa"] .caption-wrap input { background: #241b13; }
+[data-theme="nativa"] .caption-wrap input::placeholder { color: var(--text-muted); }

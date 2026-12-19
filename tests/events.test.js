@@ -54,3 +54,13 @@ test('el concurso anual distingue recepción, votación y cierre', () => {
   assert.match(countdown(new Date(2026, 11, 26)), /Feliz Navidad 2026/);
   assert.match(countdown(new Date(2027, 11, 20)), /Cierre fotos/);
 });
+
+test('Nativa permite compartir una foto con o sin firma y sin concurso', () => {
+  const { event } = resolvePage('e/nativa-chimichurri/');
+  assert.deepEqual(event.frames, ['tradicional', 'picante', 'ahumado', 'origen']);
+  assert.ok(!event.rules && !event.whatsapp);
+  assert.equal(event.instagram, 'nativasaboresdeorigen');
+  assert.match(event.message('Familia Díaz'), /de parte de Familia Díaz!/);
+  assert.match(event.message(''), /¡Feliz Navidad!.*\n@nativasaboresdeorigen #NavidadConNativa/);
+  assert.equal(eventUrl(event), 'https://xthecapx.github.io/xmas-pic/e/nativa-chimichurri/');
+});

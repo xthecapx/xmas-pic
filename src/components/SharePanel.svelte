@@ -88,7 +88,11 @@
   <p class="hint">{canShare
     ? event.whatsapp ?? 'Elige Instagram, Facebook u otra app disponible en tu dispositivo.'
     : event.whatsapp ? 'Descarga la foto y adjúntala en el grupo de WhatsApp.'
-    : 'Descarga la foto y súbela a tu red social favorita.'}</p>
+    : 'Descarga la foto y súbela a tu red social favorita.'}
+    {#if event.instagram}
+      Etiqueta a <a href={'https://www.instagram.com/' + event.instagram + '/'} target="_blank" rel="noreferrer">@{event.instagram}</a>.
+    {/if}
+  </p>
   {#if canShare}
     <button class="btn" class:btn-whatsapp={event.whatsapp} class:btn-gold={!event.whatsapp} disabled={sharing} onclick={sharePhoto}>
       <Icon name="share" />
@@ -120,6 +124,7 @@
 
 <style>
   .btn { width: 100%; }
+  .hint a { color: var(--gold); text-underline-offset: 2px; }
   dialog {
     width: min(92vw, 380px);
     max-height: 95dvh;

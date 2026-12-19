@@ -1,6 +1,7 @@
 export const site = 'https://xthecapx.github.io/xmas-pic/';
 export const twitter = 'https://x.com/thecap_anonimo';
 export const github = 'https://github.com/xthecapx/xmas-pic';
+export const nativaInstagram = 'nativasaboresdeorigen';
 
 export const events = [
   {
@@ -61,6 +62,25 @@ export const events = [
     signature: 'Firma opcional · Nombre o equipo',
     message: (name) =>
       `🎄 ¡Feliz Navidad en Colombia Academy!${name ? ' · ' + name : ''}\n@colombia.academy #NavidadColombiaAcademy`,
+  },
+  {
+    slug: 'nativa-chimichurri',
+    brand: 'Nativa Chimichurri',
+    title: 'Navidad con Nativa',
+    subtitle: 'Navidad',
+    prompt: 'Navidad con sabor',
+    filename: 'navidad-',
+    description: 'Chimichurri artesanal',
+    theme: 'nativa',
+    color: '#893620',
+    icon: 'images/nativa/logo.png',
+    logo: 'images/nativa/logo.png',
+    cover: 'images/nativa/navidad.webp',
+    frames: ['tradicional', 'picante', 'ahumado', 'origen'],
+    signature: 'Firma opcional · Nombre o familia',
+    instagram: nativaInstagram,
+    message: (name) =>
+      `🎄 ¡Feliz Navidad${name ? ' de parte de ' + name : ''}! Nativa pega con todo.\n@${nativaInstagram} #NavidadConNativa`,
   },
 ];
 
