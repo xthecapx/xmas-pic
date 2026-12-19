@@ -52,7 +52,12 @@ export const events = [
     logo: 'images/academy/logo.png',
     cover: 'images/academy/impulso.jpg',
     frames: ['tatami', 'esquina', 'impulso', 'pulso'],
-    sampleOffsets: { tatami: -500, esquina: 240, impulso: 340, pulso: 320 },
+    sampleOffsets: {
+      tatami: { offsetX: -500 },
+      esquina: { offsetX: 240 },
+      impulso: { offsetX: 340 },
+      pulso: { offsetX: 320 },
+    },
     samples: {
       tatami: 'images/academy/tatami.jpg',
       esquina: 'images/academy/esquina.jpg',
@@ -77,6 +82,18 @@ export const events = [
     logo: 'images/nativa/logo.png',
     cover: 'images/nativa/navidad.webp',
     frames: ['tradicional', 'picante', 'ahumado', 'origen'],
+    samples: {
+      tradicional: 'images/nativa/tradicional.jpg',
+      picante: 'images/nativa/picante.jpg',
+      ahumado: 'images/nativa/ahumado.jpg',
+      origen: 'images/nativa/origen.jpg',
+    },
+    sampleOffsets: {
+      tradicional: { offsetY: 215 },
+      picante: { offsetY: 100 },
+      ahumado: { offsetY: 245 },
+      origen: { offsetY: 110 },
+    },
     signature: 'Firma opcional · Nombre o familia',
     instagram: nativaInstagram,
     message: (name) =>

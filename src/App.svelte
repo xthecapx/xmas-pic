@@ -21,7 +21,7 @@
   let logoFailed = $state(false);
   const sampleFor = id => samples[event.samples?.[id] ?? event.cover];
   // Only the demonstration photos have preset focal points.
-  const previewTransform = id => userImage ? transform : { offsetX: event.sampleOffsets?.[id] ?? 0 };
+  const previewTransform = id => userImage ? transform : event.sampleOffsets?.[id] ?? {};
   let loading = $state(false);
   let changingPhoto = $state(false);
   let logoImage = $state(null);

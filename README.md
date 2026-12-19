@@ -28,7 +28,9 @@ El JPEG mide 1080 × 1350 o 1080 × 1080 píxeles. La aplicación procesa la fot
 
 Los emblemas y las fotos de muestra de los cuatro programas de Colombia Academy provienen de [la academia](https://www.colombiaacademy.com/).
 
-Los [marcos de Nativa](src/lib/nativa.js) incluyen el logo y la cuenta de Instagram [@nativasaboresdeorigen](https://www.instagram.com/nativasaboresdeorigen/). El [logo](public/images/nativa/logo.png) y las referencias de los tres sabores provienen de [Nativa en Rappi](https://www.rappi.com.co/tiendas/900493655-nativasaboresdeorigen-mt-nc). La [portada navideña](public/images/nativa/navidad.webp) se generó con la herramienta integrada de imágenes de ChatGPT. El texto pequeño de las etiquetas es aproximado. Al elegir una foto, esta reemplaza la imagen de muestra.
+Los [marcos de Nativa](src/lib/nativa.js) incluyen el logo y la cuenta de Instagram [@nativasaboresdeorigen](https://www.instagram.com/nativasaboresdeorigen/). Las fotos de muestra de [Tradición](https://www.instagram.com/nativasaboresdeorigen/reel/Dd7dveSTUBX/), [Ahumado](https://www.instagram.com/nativasaboresdeorigen/reel/DeK3HscpOFA/) y [Origen](https://www.instagram.com/nativasaboresdeorigen/reel/DgakOAcgtXh/) son portadas de sus reels. [Picante](https://www.instagram.com/nativasaboresdeorigen/p/DfTC8nbiTB6/?img_index=2) usa la segunda foto del carrusel de sabores. Al tomar o elegir una foto, esta reemplaza las muestras en todos los marcos.
+
+El [logo](public/images/nativa/logo.png) y las referencias de los tres sabores provienen de [Nativa en Rappi](https://www.rappi.com.co/tiendas/900493655-nativasaboresdeorigen-mt-nc). La [portada navideña](public/images/nativa/navidad.webp) de la tarjeta del evento se generó con la herramienta integrada de imágenes de ChatGPT. El texto pequeño de las etiquetas es aproximado.
 
 <details>
 <summary>Instrucciones utilizadas para generar la portada de Nativa</summary>

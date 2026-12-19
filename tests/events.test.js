@@ -55,6 +55,13 @@ test('el concurso anual distingue recepción, votación y cierre', () => {
   assert.match(countdown(new Date(2027, 11, 20)), /Cierre fotos/);
 });
 
+test('cada marco de Nativa tiene una foto de muestra propia, distinta de la portada', () => {
+  const { event } = resolvePage('e/nativa-chimichurri/');
+  const samples = event.frames.map(id => event.samples[id]);
+  assert.ok(samples.every(path => path && path !== event.cover));
+  assert.equal(new Set(samples).size, event.frames.length);
+});
+
 test('Nativa permite compartir una foto con o sin firma y sin concurso', () => {
   const { event } = resolvePage('e/nativa-chimichurri/');
   assert.deepEqual(event.frames, ['tradicional', 'picante', 'ahumado', 'origen']);
